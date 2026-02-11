@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>todo · lüks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="todo-wrapper">
+    <header class="todo-header">
+      <h1>📋 todo<span>.</span></h1>
+      <div class="header-stats" id="headerStats"></div>
+    </header>
+
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="yazın və Enter basın..." autocomplete="off">
+      <button id="addTaskButton" class="primary-btn">➕ əlavə et</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">hamısı</button>
+      <button class="filter-btn" data-filter="active">aktiv</button>
+      <button class="filter-btn" data-filter="completed">tamamlanmış</button>
+      <button class="clear-btn" id="clearCompletedBtn">🗑️ tamamlanmışları təmizlə</button>
+    </div>
+
+    <ul id="taskList" class="task-container"></ul>
+
+    <footer class="todo-footer">
+      <span id="taskCount">0 tapşırıq</span>
+      <button id="saveToLocalStorageBtn" class="save-btn">💾 yadda saxla</button>
+      <button id="loadFromLocalStorageBtn" class="load-btn">📂 yüklə</button>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

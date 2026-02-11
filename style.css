@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(145deg, #f0f4fa 0%, #e9eef5 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.8rem;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.todo-wrapper {
+  max-width: 820px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 48px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  padding: 2.4rem 2.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.todo-header h1 {
+  font-weight: 650;
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+  color: #0b1e33;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.todo-header h1 span {
+  color: #3b71ca;
+  font-size: 2.6rem;
+}
+
+.header-stats {
+  font-size: 0.9rem;
+  background: rgba(59, 113, 202, 0.08);
+  padding: 0.4rem 1.2rem;
+  border-radius: 60px;
+  color: #1e3a5f;
+  font-weight: 500;
+}
+
+.input-area {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 60px;
+  font-size: 1rem;
+  font-weight: 450;
+  background: white;
+  transition: all 0.2s;
+  outline: none;
+  font-family: inherit;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+#taskInput:focus {
+  border-color: #3b71ca;
+  box-shadow: 0 0 0 4px rgba(59, 113, 202, 0.1);
+}
+
+.primary-btn {
+  background: #0f2b4b;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 60px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #0f2b4b;
+  letter-spacing: 0.3px;
+}
+
+.primary-btn:hover {
+  background: #1e3f62;
+  border-color: #1e3f62;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 43, 75, 0.15);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1.3rem;
+  border-radius: 60px;
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: #4a5f73;
+  cursor: pointer;
+  transition: 0.15s;
+  border: 1.5px solid transparent;
+}
+
+.filter-btn.active {
+  background: white;
+  color: #0f2b4b;
+  border-color: #bdd3eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.filter-btn:hover {
+  background: rgba(255,255,255,0.7);
+  color: #0f2b4b;
+}
+
+.clear-btn {
+  margin-left: auto;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  padding: 0.5rem 1.3rem;
+  border-radius: 60px;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: #a13d3d;
+  cursor: pointer;
+  transition: 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.clear-btn:hover {
+  background: #ffe4e1;
+  border-color: #ff9c91;
+  color: #7a2e2e;
+}
+
+.task-container {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+  min-height: 240px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+.task-container li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 1rem 1.4rem;
+  border-radius: 24px;
+  border: 1px solid #edf2f9;
+  transition: all 0.2s;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.task-container li:hover {
+  background: #ffffff;
+  border-color: #b9d3f0;
+  box-shadow: 0 8px 18px -6px rgba(0, 55, 120, 0.08);
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.15s;
+  font-size: 0.75rem;
+  color: white;
+}
+
+.task-check.completed-check {
+  background: #1e7e34;
+  border-color: #1e7e34;
+  color: white;
+}
+
+.task-text {
+  font-size: 1.05rem;
+  font-weight: 470;
+  color: #1e2a44;
+  word-break: break-word;
+  transition: 0.15s;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #7c8b9c;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid transparent;
+}
+
+.complete-action {
+  background: #e4f2e7;
+  color: #1c5e2c;
+}
+
+.complete-action:hover {
+  background: #c8e6d0;
+  color: #0f411b;
+}
+
+.delete-action {
+  background: #fce9e9;
+  color: #a13535;
+}
+
+.delete-action:hover {
+  background: #fad7d7;
+  color: #711414;
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px solid rgba(0,0,0,0.04);
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+#taskCount {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2c3f58;
+  background: #f1f6fc;
+  padding: 0.35rem 1.2rem;
+  border-radius: 60px;
+}
+
+.save-btn, .load-btn {
+  background: white;
+  border: 1.5px solid #dde5ed;
+  padding: 0.45rem 1.2rem;
+  border-radius: 60px;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: #1f3a57;
+  cursor: pointer;
+  transition: 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.save-btn:hover {
+  background: #eef5ff;
+  border-color: #7fa3c2;
+}
+
+.load-btn:hover {
+  background: #ecf7eb;
+  border-color: #8bb38a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bac8d9;
+  border-radius: 10px;
+}
